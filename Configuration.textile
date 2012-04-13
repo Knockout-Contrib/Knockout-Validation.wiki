@@ -8,6 +8,7 @@ Knockout Validation has several configuration options to help tailor it to your 
 | errorClass | null | If defined, the CSS class assigned to both @<input>@ and validation message elements |
 | parseInputAttributes | false | Indicates whether to assign validation rules to your ViewModel using HTML5 validation attributes |
 | messagesOnModified | true | Indicates whether validation messages are triggered only when properties are modified or at all times |
+| messageTemplate | null | The id of the @<script type="text/html"></script>@ that you want to use for all your validation messages |
 | grouping | { deep : false, observable true } | when using the @group@ or @validatedObservable@ functions, @deep@ indicates whether to walk the ViewModel (or object) recursively, or only walk first-level properties. @observable@ indicates whether the returned errors object is a @ko.computed@ or a simple function |
 
 If you would like to change the default configurations, you have a couple options for how to do that:
