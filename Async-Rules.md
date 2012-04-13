@@ -18,7 +18,7 @@ ko.validation.rules['exampleAsync'] = {
     };
 ```
 
-Thus, here would be your classic jQuery AJAX validation rule:
+####Thus, here would be your classic __jQuery AJAX__ validation rule:####
 
 ```javascript
 ko.validation.rules['remote'] = {
@@ -36,4 +36,19 @@ ko.validation.rules['remote'] = {
         },
         message: 'Default Invalid Message'
     };
+```
+
+####Lastly, what do I do while validation is happening async?####
+
+All validated observable objects now have an `isValidating` property that is observable (so you can subscribe to it)
+
+```javascript
+var username = ko.observable().extend({ remoteUserNameValidationRule: { url: '/Users/ValidateUserName', data: username }});
+
+// setting it will trigger validation
+username.isValidating.subscribe(function(isValid){
+     if(isValid){
+         // save the username or whatever you do
+     }
+});
 ```
