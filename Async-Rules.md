@@ -17,3 +17,23 @@ ko.validation.rules['exampleAsync'] = {
         message: 'My default invalid message'
     };
 ```
+
+Thus, here would be your classic jQuery AJAX validation rule:
+
+```javascript
+ko.validation.rules['remote'] = {
+        async: true,
+        validator: function ( val, parms, callBack ) { 
+            var defaults = {
+                url: '/my/rest/validation/uri',
+                type: 'POST',
+                success: callback
+            };
+
+            var options = $.extend( defaults, parms );
+            
+            $.ajax( options );
+        },
+        message: 'Default Invalid Message'
+    };
+```
