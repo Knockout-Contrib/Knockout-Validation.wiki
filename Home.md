@@ -7,6 +7,7 @@
 * [Configuration Options](https://github.com/ericmbarnard/Knockout-Validation/wiki/Configuration)
 * [Native Rules](https://github.com/ericmbarnard/Knockout-Validation/wiki/Native-Rules)
 * [Custom Rules](https://github.com/ericmbarnard/Knockout-Validation/wiki/Custom-Validation-Rules)
+* [Async and Remote Validation Rules](https://github.com/ericmbarnard/Knockout-Validation/wiki/Async-Rules)
 * [Validation Bindings](https://github.com/ericmbarnard/Knockout-Validation/wiki/Validation-Bindings)
 
 ####When you're done with that, help us out!####
