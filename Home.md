@@ -5,3 +5,4 @@ First try the [Getting Started](https://github.com/ericmbarnard/Knockout-Validat
 Ready for some more? Checkout:
  
 * [Configuration Options](https://github.com/ericmbarnard/Knockout-Validation/wiki/Configuration)
+* [Validation Bindings](https://github.com/ericmbarnard/Knockout-Validation/wiki/Validation-Bindings)
