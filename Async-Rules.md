@@ -1,0 +1,19 @@
+####Async Rules are pretty handy for dealing with AJAX and other asynchronous validation operations####
+
+Any `validator` in a validation `rule` can be async by setting the async flag on the rule:
+
+```javascript
+ko.validation.rules['exampleAsync'] = {
+        async: true, // the flag that says "Hey I'm Async!"
+        validator: function (val, otherVal, callBack) { // yes, you get a 'callback'
+           
+            /* some logic here */
+
+            // hand my result back to the callback
+            callback( /* true or false */ );
+            // or if you want to specify a specific message
+            callback( /* { isValid: true, message: "Lorem Ipsum" } */ );
+        },
+        message: 'My default invalid message'
+    };
+```
