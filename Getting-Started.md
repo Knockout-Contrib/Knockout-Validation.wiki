@@ -30,11 +30,14 @@ var myViewModel = ko.validatedObservable({
    property2: ko.observable().extend({ max: 10 })
 });
 
-console.log(myViewModel.isValid()); //false
+// the all important applyBindings
+ko.applyBindings( myViewModel );
 
-myViewModel().property1('something');
-myViewModel().property2(9);
+console.log( myViewModel.isValid() ); //false
 
-console.log(myViewModel.isValid()); //true
+myViewModel().property1( 'something' );
+myViewModel().property2( 9 );
+
+console.log( myViewModel.isValid() ); //true
 
 ```
