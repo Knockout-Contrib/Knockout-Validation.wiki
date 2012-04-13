@@ -1,4 +1,4 @@
-##Please feel free to contribute your own Custom Rules!##
+###Please feel free to contribute your own Custom Rules!###
 
 ####Example Rule####
 
