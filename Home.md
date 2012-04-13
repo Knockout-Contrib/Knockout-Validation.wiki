@@ -1,6 +1,6 @@
 Thanks for using Knockout Validation!
 
-First try the Getting Started
+First try the [Getting Started](https://github.com/ericmbarnard/Knockout-Validation/wiki/Getting-Started)
 
 Ready for some more? Checkout:
  
