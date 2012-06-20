@@ -45,7 +45,7 @@ var testObj = ko.observable(3).extend({
             params: 5
         },{
             validator: function (val) {
-                return val === 8;
+                return val !== 8;
             },
             message: 'Can not be 8',
         }]
