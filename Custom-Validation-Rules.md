@@ -32,3 +32,22 @@ var testObj = ko.observable(3).extend({
         }
     });
 ```
+
+You can supply a validator or an array of them.
+
+```javascript
+var testObj = ko.observable(3).extend({
+        validation: [{
+            validator: function (val, someOtherVal) {
+                return val === someOtherVal;
+            },
+            message: 'Must Equal 5',
+            params: 5
+        },{
+            validator: function (val) {
+                return val === 8;
+            },
+            message: 'Can not be 8',
+        }]
+    });
+```
