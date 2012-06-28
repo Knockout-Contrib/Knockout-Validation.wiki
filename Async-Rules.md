@@ -38,6 +38,10 @@ ko.validation.rules['remote'] = {
     };
 ```
 
+After creation of the validation rule(s) you need to register them.
+
+ko.validation.registerExtenders();
+
 ####Lastly, what do I do while validation is happening async?####
 
 All validated observable objects now have an `isValidating` property that is observable (so you can subscribe to it)
