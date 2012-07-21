@@ -88,7 +88,7 @@ ko.validation.rules["validArray"] = {
             throw "[validArray] Parameter must be an array";
         }
         return bool === (arr.filter(function (element) {
-            return ko.validation.group(element)().length !== 0;
+            return ko.validation.group(ko.utils.unwrapObservable(element))().length !== 0;
         }).length === 0);
     },
     message: "Every element in the array must validate to '{0}'"
