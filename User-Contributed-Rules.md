@@ -44,7 +44,7 @@ ko.validation.rules['changeLimit'] = {
 /*
  * Aggregate validation of all the validated properties within an object
  * Parameter: true|false
- * Example
+ * Example:
  *
  * viewModel = {
  *    person: ko.observable({
@@ -56,10 +56,41 @@ ko.validation.rules['changeLimit'] = {
 ko.validation.rules["validObject"] = {
     validator: function (obj, bool) {
         if (!obj || typeof obj !== "object") {
-            throw "Parameter must be an object";
+            throw "[validObject] Parameter must be an object";
         }
         return bool === (ko.validation.group(obj)().length == 0);
     },
     message: "Every property of the object must validate to '{0}'"
+};
+```
+
+####Valid Array####
+
+```javascript
+/*
+ * Aggregate validation of all the validated elements within an array
+ * Parameter: true|false
+ * Example
+ *
+ * viewModel = {
+ *    person: ko.observableArray([{
+ *       name: ko.observable().extend({ required: true }),
+ *       age: ko.observable().extend({ min: 0, max: 120 })
+ *    }, {
+ *       name: ko.observable().extend({ required: true }),
+ *       age: ko.observable().extend({ min:0, max:120 })
+ *    }].extend({ validArray: true })
+ * }   
+*/
+ko.validation.rules["validArray"] = {
+    validator: function (arr, bool) {
+        if (!arr || typeof arr !== "object" || !(arr instanceof Array)) {
+            throw "[validArray] Parameter must be an array";
+        }
+        return bool === (arr.filter(function (element) {
+            return ko.validation.group(element)().length !== 0;
+        }).length === 0);
+    },
+    message: "Every element in the array must validate to '{0}'"
 };
 ```
