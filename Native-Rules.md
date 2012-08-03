@@ -72,5 +72,5 @@ var myObj = ko.observable().extend({ number: true });
 **Digit**:
 
 ```javascript
-var myObj = ko.observable().extend({ digit: true });
+var myObj = ko.observable().extend({ digits: true });
 ```
