@@ -23,7 +23,7 @@ ko.validation.rules['exampleAsync'] = {
 ```javascript
 ko.validation.rules['remote'] = {
         async: true,
-        validator: function ( val, parms, callBack ) { 
+        validator: function ( val, parms, callback ) { 
             var defaults = {
                 url: '/my/rest/validation/uri',
                 type: 'POST',
