@@ -15,7 +15,8 @@ ko.validation.rules['exampleRule'] = {
 
 ```javascript
 /*
-* Makes the value required only if another value evaluates to true. Useful for making a field required only if another field has text.
+* Makes the value required only if another value evaluates to true. 
+* Useful for making a field required only if another field has text.
 * Parameters: Function or value that if it returns/is true makes the value required.
 * Example: 
 *   viewModel = new function () {
