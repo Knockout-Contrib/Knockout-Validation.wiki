@@ -11,6 +11,43 @@ ko.validation.rules['exampleRule'] = {
 };
 ```
 
+####Required If True####
+
+```javascript
+/*
+* Makes the value required only if another value evaluates to true. Useful for making a field required only if another field has text.
+* Parameters: Function or value that if it returns/is true makes the value required.
+* Example: 
+*   viewModel = new function () {
+*       var self = this;
+*       this.IsEmployee = ko.observable(false);
+*       this.EmployeeID = ko.observable().extend( { requiredIfTrue: self.IsEmployee });
+*   };       
+*/
+ko.validation.rules['requiredIfTrue'] = {
+    validator: function (val, otherVal) {
+        var other = ko.validation.utils.getValue(otherVal),
+            StringTrimRegEx = /^\s+|\s+$/g,
+            testVal;
+        // Test other val first, if it isn't true then val isn't required.
+        if (other !== true) {
+            return true;
+        }
+        // This is pulled right out of ko.validation's required rule (with minor editing)
+        if (val === void (0) || val === null) {
+            return false;
+        }
+        testVal = val;
+        if (typeof (val) === "string") {
+            testVal = val.replace(StringTrimRegEx, '');
+        }
+
+        return ((testVal + '').length > 0);
+    },
+    message: 'This field is required.'
+};
+```
+
 ####Change Limit Rule####
 ```javascript
 /**
