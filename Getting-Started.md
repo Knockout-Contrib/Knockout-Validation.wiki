@@ -1,6 +1,9 @@
 To get started with Knockout Validation, simply include the JavaScript file on your page and extend some of your observables:
 
 ```javascript
+// enable validation
+ko.validation.init();
+
 //start using it!
 var myValue = ko.observable().extend({ required: true });
 
