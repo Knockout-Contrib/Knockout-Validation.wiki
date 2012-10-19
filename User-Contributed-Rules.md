@@ -94,3 +94,34 @@ ko.validation.rules["validArray"] = {
     message: "Every element in the array must validate to '{0}'"
 };
 ```
+
+####htmlNotEmpty####
+
+```javascript
+ko.validation.rules['htmlNotEmpty'] = {
+    validator: function (val, otherVal) {
+    
+        function isBlank(str) {
+            return (!str || !str.match(/\S/));
+        }
+
+        function isEmpty(str) {
+            return (!str || 0 === str.length);
+        }
+        
+        function isHtmlEmpty(str) {
+            if (!str.match(/^\s*?\</)) return false;
+            var s = $(str).text();
+            return (isEmpty(s) || isEmpty(s));
+        }
+    
+        var invalid = isEmpty(val);
+        if (!invalid) invalid = isBlank(val);
+        if (!invalid) invalid = isHtmlEmpty(val);
+
+        return !invalid;
+    },
+    message: 'Invalid.  Please enter a value'
+};
+
+```
