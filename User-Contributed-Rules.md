@@ -112,11 +112,10 @@ ko.validation.rules['htmlNotEmpty'] = {
         function isHtmlEmpty(str) {
             if (!str.match(/^\s*?\</)) return false;
             var s = $(str).text();
-            return (isEmpty(s) || isEmpty(s));
+            return (isEmpty(s) || isBlank(s));
         }
     
         var invalid = isEmpty(val);
-        if (!invalid) invalid = isBlank(val);
         if (!invalid) invalid = isHtmlEmpty(val);
 
         return !invalid;
