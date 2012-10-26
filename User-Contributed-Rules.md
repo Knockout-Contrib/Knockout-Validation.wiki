@@ -11,6 +11,57 @@ ko.validation.rules['exampleRule'] = {
 };
 ```
 
+####Requires one of more (in array)####
+
+```javascript
+/*
+ * This rules checks the given array of objects/observables and returns 
+ * true if at least one of the elements validates agains the the default
+ * 'required' rules
+ * 
+ * Example:
+ * 
+ *
+ * self.mobilePhone.extend({ requiresOneOf: [self.homePhone, self.mobilePhone] });
+ * self.homePhone.extend({ requiresOneOf: [self.homePhone, self.mobilePhone] }); 
+ *
+*/
+
+ko.validation.rules['requiresOneOf'] = {
+  getValue: function (o) {
+    return (typeof o === 'function' ? o() : o);
+  },
+  validator: function (val, fields) {
+    var self = this;
+
+    var anyOne = ko.utils.arrayFirst(fields, function (field) {
+      var stringTrimRegEx = /^\s+|\s+$/g,
+                testVal;
+
+      var val = self.getValue(field);
+
+      if (val === undefined || val === null) 
+        return !required;
+      
+      testVal = val;
+      if (typeof (val) == "string") {
+        testVal = val.replace(stringTrimRegEx, '');
+      }
+
+      return ((testVal + '').length > 0);
+
+    });
+
+    return (anyOne != null);
+  },
+  message: 'One of these fields is required'
+
+};
+```
+
+
+
+
 ####Change Limit Rule####
 ```javascript
 /**
