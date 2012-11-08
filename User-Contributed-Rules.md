@@ -175,3 +175,26 @@ ko.validation.rules['htmlNotEmpty'] = {
 };
 
 ```
+
+
+####Nullable Integer####
+
+```javascript
+ko.validation.rules['nullableInt'] = {
+    validator: function (val, validate) {
+        return val === null || val === "" || (validate && /^-?\d*$/.test(val.toString()));
+    },
+    message: 'Must be empty or an integer value'
+};
+```
+
+####Nullable Decimal####
+
+```javascript
+ko.validation.rules['nullableDecimal'] = {
+    validator: function (val, validate) {
+        return val === null || val === "" || (validate && /^-?\d*(?:\.\d*)?$/.test(val.toString()));
+    },
+    message: 'Must be empty or a decimal value'
+};
+```
