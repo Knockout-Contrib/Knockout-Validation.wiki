@@ -5,7 +5,7 @@ Any `validator` in a validation `rule` can be async by setting the async flag on
 ```javascript
 ko.validation.rules['exampleAsync'] = {
         async: true, // the flag that says "Hey I'm Async!"
-        validator: function (val, otherVal, callBack) { // yes, you get a 'callback'
+        validator: function (val, otherVal, callback) { // yes, you get a 'callback'
            
             /* some logic here */
 
