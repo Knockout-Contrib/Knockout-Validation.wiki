@@ -7,7 +7,7 @@ If you want to customize the display of your objects validation message, use the
 <div>
    <input type="text" data-bind="value: someValue"/>
    <p data-bind="validationMessage: someValue"></p>
-<div>
+</div>
 ```
 ###ValidationOptions###
 If you have large areas of a form that you would like to change how the Validation Plugin is configured, use the `validationOptions` binding.
@@ -34,5 +34,5 @@ This toggles CSS classes on html tags bound to invalid ViewModel properties
 <div>
    <input type="text" data-bind="value: someValue, validationElement: someValue"/>
    <p data-bind="validationMessage: someValue"></p>
-<div>
+</div>
 ```
