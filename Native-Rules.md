@@ -2,6 +2,7 @@
 
 ```javascript
 var myObj = ko.observable().extend({ required: true });
+var myObj = ko.observable().extend({ required: { onlyIf: function() { return true; } } });
 ```
 **Min**:
 
