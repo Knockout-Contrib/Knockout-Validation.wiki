@@ -10,6 +10,7 @@
 * [Async and Remote Validation Rules](https://github.com/ericmbarnard/Knockout-Validation/wiki/Async-Rules)
 * [Validation Bindings](https://github.com/ericmbarnard/Knockout-Validation/wiki/Validation-Bindings)
 * [Override Error Messages] (https://github.com/ericmbarnard/Knockout-Validation/wiki/Override-Error-Messages)
+* [Validating A Computed Field] (https://github.com/ericmbarnard/Knockout-Validation/wiki/Validating-A-Computed-Field)
 
 ####When you're done with that, help us out!####
 * [Contribute to our Custom Rule Library](https://github.com/ericmbarnard/Knockout-Validation/wiki/User-Contributed-Rules)
