@@ -10,8 +10,8 @@ If you want to customize the display of your objects validation message, use the
 </div>
 ```
 ###ValidationOptions###
-If you have large areas of a form that you would like to change how the Validation Plugin is configured, use the `validationOptions` binding.
-This will cascade your options through the children of the container that you apply this to.
+For large form areas, use the `validationOptions` binding to specify validation options.
+This will cascade your options through the children of the container to which you apply to binding.
 
 Use this for:
 
