@@ -33,6 +33,5 @@ This sets the message as title attribute (tooltip) of the bound element. If the 
 ```html
 <div>
    <input type="text" data-bind="value: someValue, validationElement: someValue"/>
-   <p data-bind="validationMessage: someValue"></p>
 </div>
 ```
