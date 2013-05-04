@@ -28,7 +28,7 @@ Use this for:
 ```
 
 ###ValidationElement###
-This toggles CSS classes on html tags bound to invalid ViewModel properties
+This sets the message as title attribute (tooltip) of the bound element. If the decorateElement option is true, it also toggles the CSS class 'validationElement' on the bound element. A different class can be configured using the errorElementClass option. The binding below applies the message as title to an input element. 
 
 ```html
 <div>
