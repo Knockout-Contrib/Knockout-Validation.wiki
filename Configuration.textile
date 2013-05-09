@@ -5,6 +5,7 @@ Knockout Validation has several configuration options to help tailor it to your 
 | decorateElement | false | Indicates whether to assign an error class to the @<input>@ tag when your property is invalid |
 | errorMessageClass | 'validationMessage' | The CSS class assigned to validation error messages |
 | errorElementClass | 'validationElement' | The CSS class assigned to validation error @<input>@ elements, must have decorateElement set to true |
+| errorsAsTitle| true | Shows tooltips using input 'title' attribute. False hides them  |
 | errorClass | null | If defined, the CSS class assigned to both @<input>@ and validation message elements |
 | parseInputAttributes | false | Indicates whether to assign validation rules to your ViewModel using HTML5 validation attributes |
 | messagesOnModified | true | Indicates whether validation messages are triggered only when properties are modified or at all times |
