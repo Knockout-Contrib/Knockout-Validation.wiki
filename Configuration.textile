@@ -1,7 +1,7 @@
 Knockout Validation has several configuration options to help tailor it to your needs.
 
 | Option | Default | Description |
-| insertMessages | true | Indicates whether @<span>@ tags with the validation message will be inserted to the right of your @<input>@ element |
+| insertMessages | true | If true validation will insert either a @<span<@ element or the template specified by messageTemplate after any element (e.g. @<input>@) that uses a KO value binding with a validated field. |
 | decorateElement | false | Indicates whether to assign an error class to the @<input>@ tag when your property is invalid |
 | errorMessageClass | 'validationMessage' | The CSS class assigned to validation error messages |
 | errorElementClass | 'validationElement' | The CSS class assigned to validation error @<input>@ elements, must have decorateElement set to true |
