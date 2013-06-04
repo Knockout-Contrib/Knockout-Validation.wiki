@@ -11,6 +11,7 @@
 * [Validation Bindings](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Validation-Bindings)
 * [Override Error Messages] (https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Override-Error-Messages)
 * [Validating A Computed Field] (https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Validating-A-Computed-Field)
+* [Validating Only Specific Observables] (https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Validating-Only-Specific-Observables)
 
 ####When you're done with that, help us out!####
 * [Contribute to our Custom Rule Library](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/User-Contributed-Rules)
