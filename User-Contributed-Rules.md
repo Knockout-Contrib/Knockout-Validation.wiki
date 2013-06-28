@@ -336,7 +336,7 @@ validation.rules['creditCard'] = {
 ```
 
 
-####Conditional Required####
+####Are Same####
 
 ```javascript
 /*
