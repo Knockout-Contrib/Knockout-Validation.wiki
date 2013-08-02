@@ -230,7 +230,7 @@ ko.validation.rules['conditional_required'] = {
             return true;
         }
     },
-    message: "Field is required"
+    message: ko.validation.rules.required.message
 }
 ```
 
