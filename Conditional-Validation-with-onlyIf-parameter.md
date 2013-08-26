@@ -9,3 +9,7 @@ For example, consider an address block that requires a postal code unless a "noP
             }
         });
 
+See another example [here](http://jsfiddle.net/mehdi_mollaverdi/LYP5u/3/) on jsFiddle.
+
+Conditional validation ('onlyIf') can be used in combination with all other KO validation rules (e.g. max, min, etc.)
+
