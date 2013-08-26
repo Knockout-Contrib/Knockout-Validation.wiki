@@ -6,6 +6,7 @@ function Address() {
   self.availableCountries= ['AU', 'NZ', 'US'];
   self.availableStates =  ['Alabama', 'Alaska', 'Arizona', 'Arkansas'];
   self.country = ko.observable().extend({required: true});
+  //State is only required if 'US' is selected as country
   self.state = ko.observable().extend({required: {onlyIf:
     function() {return self.country() === 'US';}}});
 };
