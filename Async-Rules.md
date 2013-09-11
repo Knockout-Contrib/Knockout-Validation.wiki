@@ -50,8 +50,8 @@ All validated observable objects now have an `isValidating` property that is obs
 var username = ko.observable().extend({ remoteUserNameValidationRule: { url: '/Users/ValidateUserName', data: username }});
 
 // setting it will trigger validation
-username.isValidating.subscribe(function(isValid){
-     if(isValid){
+username.isValidating.subscribe(function(isValidating){
+     if(!isValidating && username.isValid()){
          // save the username or whatever you do
      }
 });
