@@ -374,3 +374,34 @@ ko.validation.rules['passwordComplexity'] = {
     message: 'Password must be between 6 and 128 characters long and and contain three of the following 4 items: upper case letter, lower case letter, a symbol, a number'
 };
 ```
+
+####ensure a property of all items is unique####
+```javascript
+// ensure a property of all items is unique
+ko.validation.rules['arrayItemsPropertyValueUnique'] = {
+    validator: function (array, arrayItemPropertyName) {
+        if (!array || typeof array !== "object" || !(array instanceof Array)) {
+            throw "[arrayItemsPropertyValueUnique] Parameter must be an array";
+        }
+
+        //console.log('arrayItemsPropertyValueUnique', array, arrayItemPropertyName);
+
+        var values = [];
+
+        for (var index = 0; index < array.length; index++) {
+            var prop = array[index][arrayItemPropertyName];
+            var value = prop();
+            if (values.indexOf(value) != -1) {
+                console.warn("The items in the array do not have a unique value for property '"
+                    + arrayItemPropertyName + "'.", array);
+                return false;
+            } else {
+                values.push(value);
+            }
+        }
+
+        return true;
+    },
+    message: "The items in the array do not have a unique value for property '{0}'."
+};
+```
