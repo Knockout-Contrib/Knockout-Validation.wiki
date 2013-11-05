@@ -405,3 +405,24 @@ ko.validation.rules['arrayItemsPropertyValueUnique'] = {
     message: "The items in the array do not have a unique value for property '{0}'."
 };
 ```
+
+####Multiple email addresses separated by a semicolon####
+```javascript
+ko.validation.rules['multiemail'] = {
+    validator: function (val, validate) {
+        if (!validate) { return true; }
+
+        var isValid = true;
+        if (!ko.validation.utils.isEmptyVal(val)) {
+            // use the required: true property if you don't want to accept empty values
+            var values = val.split(';');
+            $(values).each(function (index) {
+                isValid = ko.validation.rules['email'].validator($.trim(this), validate);
+                return isValid; // short circuit each loop if invalid
+            });
+        }
+        return isValid;
+    },
+    message: 'Please enter valid email addresses (separate multiple email addresses using a semicolon).'
+};
+```
