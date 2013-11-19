@@ -478,19 +478,17 @@ EXAMPLE::
 model.thisProp.extend({ localizedDate: 'fr' });
 */
 
-function isValid(value, culture) {
-    var settings = $.datepicker.regional[culture];
-    try {
-        $.datepicker.parseDate(settings.dateFormat, value, settings);
-        return true;
-    } catch (e) {
-        return false;
-    }
-}
-
 ko.validation.rules['localizedDate'] = {
     validator: function (value, culture) {
-        return ko.validation.utils.isEmptyVal(value) || (culture && isValid(value, culture));
+        if (ko.validation.utils.isEmptyVal(value) || !culture) return true;
+
+        var settings = $.datepicker.regional[culture];
+        try {
+            $.datepicker.parseDate(settings.dateFormat, value, settings);
+            return true;
+        } catch (e) {
+            return false;
+        }
     },
     message: 'Please enter a proper date'
 };
