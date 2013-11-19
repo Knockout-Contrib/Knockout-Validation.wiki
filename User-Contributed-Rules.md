@@ -436,10 +436,10 @@ For a little more control, initialize the validator with an object instead. The 
 The predicate option enables you to provide a function to define equality. The array option can be observable. 
 Note: This is similar to the 'arrayItemsPropertyValueUnique' rule but I find it to be more flexible/functional.
 
-SIMPLE EXAMLE::
+SIMPLE EXAMPLE::
 model.thisProp.extend({ isUnique: model.thoseProps });
 
-COMPLEX EXAMLE::
+COMPLEX EXAMPLE::
 model.selectedOption.extend({ isUnique: {
     array: model.options,
     predicate: function (opt, selectedVal) {
@@ -465,5 +465,33 @@ ko.validation.rules['isUnique'] = {
         }
     },
     message: 'This value is a duplicate',
+};
+```
+
+####localizedDate####
+```javascript
+/* Validates a date for a given culture, using jQuery UI Datepicker utility functions.
+Of course, the jQuery UI Datepicker widget must be loaded, along with the globalization settings
+(ex: jquery-ui-i18n.fr.js) for the culture(s) being used.
+
+EXAMPLE::
+model.thisProp.extend({ localizedDate: 'fr' });
+*/
+
+function isValid(value, culture) {
+    var settings = $.datepicker.regional[culture];
+    try {
+        $.datepicker.parseDate(settings.dateFormat, value, settings);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+ko.validation.rules['localizedDate'] = {
+    validator: function (value, culture) {
+        return ko.validation.utils.isEmptyVal(value) || (culture && isValid(value, culture));
+    },
+    message: 'Please enter a proper date'
 };
 ```
