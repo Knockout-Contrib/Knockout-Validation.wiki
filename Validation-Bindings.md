@@ -10,7 +10,7 @@ If you want to customize the display of your objects validation message, use the
 </div>
 ```
 ###ValidationOptions###
-For large form areas, use the `validationOptions` binding to specify validation options.
+For large form areas, use the `validationOptions` binding to specify [validation options](Configuration).
 This will cascade your options through the children of the container to which you apply to binding.
 
 Use this for:
