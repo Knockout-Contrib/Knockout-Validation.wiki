@@ -56,3 +56,27 @@ username.isValidating.subscribe(function(isValidating){
      }
 });
 ```
+
+####Anonymous async rules####
+
+Async validation rules can also be created anonymously. Here's an example of an anonymous async rule using ___jQuery AJAX___:
+
+```javascript
+var username = ko.observable().extend({
+		validation: {
+			async: true,
+			validator: function (val, params, callback) {
+
+				var options = {
+					url: 'your/validation/url',
+					type: 'POST',
+					data: val,
+					success: callback
+				};
+
+				$.ajax(options);
+			},
+			message: 'Your validation message'
+		}
+	});
+```
