@@ -493,3 +493,22 @@ ko.validation.rules['localizedDate'] = {
     message: 'Please enter a proper date'
 };
 ```
+
+
+####Valid JSON####
+
+```javascript
+ko.validation.rules['json'] = {
+    validator: function(value, validate) {
+        // http://stackoverflow.com/a/20392392
+        if (!validate) { return true; }
+        try {
+            var o = JSON.parse(val);
+            return (o && typeof o === "object" && o !== null);
+        }
+        catch (e) { }
+        return false;
+    },
+    message: 'The field must be a valid JSON'
+};
+```
