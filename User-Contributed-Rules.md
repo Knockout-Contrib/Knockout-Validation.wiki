@@ -512,3 +512,41 @@ ko.validation.rules['json'] = {
     message: 'The field must be a valid JSON'
 };
 ```
+
+####Valid JSON####
+
+```javascript
+ /*
+* Checks that all the values in the current array exists in an array.
+* Default compare if predicate is not supplied is ===
+* Parameter: array or {array: <array>, predicate: <function>}
+* Example
+*
+* viewModel.people = ['peter']
+* viewModel.managers: ko.observableArray(['peter', 'anna'].extend({ existsIn: viewModel.people })
+* OR
+* viewModel.people = [{name:'peter'}]
+* viewModel.managers: ko.observableArray(['peter', 'anna'].extend({ existsIn: {
+*    array: viewModel.people, 
+*    predicate: function(existingVal, newVal){return existingVal.name == newVal.name; }
+* }})
+*/
+ ko.validation.rules["existsIn"] = {
+  validator: function (newVal, options) {
+   if (options.predicate && typeof options.predicate !== "function")
+    throw new Error("Invalid option for existsIn validator. The 'predicate' option must be a function.");
+
+   if (newVal.length == 0) return true;
+
+   var array = options.array || options;
+   var pred = options.predicate ? options.predicate : function (v1, v2) { return v1 === v2; };
+
+   return null != ko.utils.arrayFirst(newVal, function (target) {
+    return null != ko.utils.arrayFirst(ko.unwrap(array), function (existingVal) {
+     return pred(existingVal, target);
+    });
+   });
+  },
+  message: "A value does not exist in target array"
+ };
+```
