@@ -513,7 +513,7 @@ ko.validation.rules['json'] = {
 };
 ```
 
-####Valid JSON####
+####Exists in####
 
 ```javascript
  /*
