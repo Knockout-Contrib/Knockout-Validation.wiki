@@ -11,6 +11,22 @@ ko.validation.rules['exampleRule'] = {
 };
 ```
 
+Notice it is also possible to have "anonymous" rules.
+
+```javascript
+ko.observable(15).extend({
+  validation: [{
+    validator: function(value, params) {
+      return parseInt(value, 10) === params;
+    },
+    message: function(params) {
+      return 'Value must be equal to ' + params;
+    },
+    params: 1
+  }]
+})
+```
+
 ####Requires one of more (in array)####
 
 ```javascript
