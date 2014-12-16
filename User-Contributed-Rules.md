@@ -566,3 +566,55 @@ ko.validation.rules['json'] = {
   message: "A value does not exist in target array"
  };
 ```
+
+####Propagate forced validation and reset####
+
+If having a complex data structure, the use of ko.validation.group with the deep:true can often be a major pain.
+On the other hand, the complex data structure probably also includes arrays and objects that needs to be validated.
+
+Note: This is an extender, not a validation rule.
+
+```javascript
+ ko.extenders.syncModified = function(target) {
+  target.isModified.subscribe(function (val) {
+   var obj = ko.unwrap(target);
+   if (obj instanceof Array)
+    ko.utils.arrayForEach(obj, function(t) {
+     if (t.isModified)
+      t.isModified(val);
+     else
+      ko.utils.objectForEach(t, function(_, t2) {
+       t2.isModified && t2.isModified(val);
+      });
+    });
+   else
+    ko.utils.objectForEach(obj, function(_, t) {
+      t.isModified && t.isModified(val);
+    });
+  });
+  return target;
+ };
+```
+
+Example:
+```javascript
+function ComplexObject(){
+   var self = this;
+   ...
+   self.somearray = ko.observableArray([someOtherObservableWithValidation]);
+   self.somearray.extend({ syncModified: true, validArray: true });
+   ...
+   self.errors = ko.validation.group(self, { observable: true, live: true });
+   self.isValid = ko.computed(function () { return self.errors().length === 0; });
+}
+function Save(){
+  cmplx.errors.showAllMessages(); //FORCE validation
+  if (!cmplx.isValid()) return false;
+  actual_save();
+  cmplx.errors.showAllMessages(false); //FORCE NEW validation
+  return true;
+}
+var cmplx = new ComplexObject();
+Save(cmplx);
+```
+
