@@ -575,6 +575,7 @@ On the other hand, the complex data structure probably also includes arrays and 
 Note: This is an extender, not a validation rule.
 
 ```javascript
+ //must be in its own extend call, AFTER at least 1 validation has been added
  ko.extenders.syncModified = function(target) {
   target.isModified.subscribe(function (val) {
    var obj = ko.unwrap(target);
@@ -602,7 +603,9 @@ function ComplexObject(){
    var self = this;
    ...
    self.somearray = ko.observableArray([someOtherObservableWithValidation]);
-   self.somearray.extend({ syncModified: true, validArray: true });
+   self.somearray
+     .extend({ validArray: true }) //first a validation
+     .extend({ syncModified: true }); //then sync in own block, so it can depend on modified existing
    ...
    self.errors = ko.validation.group(self, { observable: true, live: true });
    self.isValid = ko.computed(function () { return self.errors().length === 0; });
