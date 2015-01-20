@@ -1,4 +1,4 @@
-If your application needs to display the validation messages in multiple languages, you can take advantage of the localization files available in the `Localization` directory. If you can't find the one you need feel free to submit a PR for it.
+If your application needs to display the validation messages in multiple languages, you can take advantage of the localization files available in the `localization` directory. If you can't find the one you need feel free to submit a PR for it.
 
 Since some applications may be using an AMD loader like `RequireJS`, others just `script` tags, or maybe `Browserify` with npm modules, the content of this page is split in sections for each usage.
 
