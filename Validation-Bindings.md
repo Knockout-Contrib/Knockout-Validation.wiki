@@ -28,7 +28,7 @@ Use this for:
 ```
 
 ###ValidationElement###
-This sets the message as title attribute (tooltip) of the bound element. If the decorateElement option is true, it also toggles the CSS class 'validationElement' on the bound element. A different class can be configured using the errorElementClass option. The binding below applies the message as title to an input element. 
+This sets the message as title attribute (tooltip) of the bound element. If the decorateInputElement option is true, it also toggles the CSS class 'validationElement' on the bound element. A different class can be configured using the errorElementClass option. The binding below applies the message as title to an input element. 
 This is useful for use cases where you want to set the errorElementClass to a parent element, for example when you want to use the bootstrap validation classes.
 
 ```html
