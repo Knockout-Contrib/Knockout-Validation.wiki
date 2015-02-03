@@ -23,11 +23,28 @@ A working example can be found [here](http://jsfiddle.net/crissdev/o1hp49vd/).
 
 #### Using `RequireJS`
 
-Although you may be using a different AMD loader you should still be able to use the localization files. The required steps to make this work is not different than what you would do for other libraries, except that you need to ensure you load Knockout-Validation first.
+Although you may be using a different AMD loader you should still be able to use the localization files. The required steps to make this work is not different than what you would do for other libraries. You just need to make sure the module specified in the localization files, `knockout.validation`, can be loaded.
 
 Since RequireJS configurations can be very different, instead of dumping something here, I created an example for it, available [here](http://jsfiddle.net/crissdev/pt6fay6d/).
 
 
 #### Using localization files in `Node.js`
 
-> This section will be updated when the npm package is published.
+Localization files can also be used in node.js. No module mapping or configuration is required in this case.
+
+```js
+// Load Knockout-Validation
+var kv = require('knockout.validation');
+
+// Load localization file
+require('knockout.validation/localization/ro-RO');
+
+// Switch locale
+kv.locale('ro-RO')
+
+console.log(kv.rules.required.message);  //  => 'Acest câmp este obligatoriu.'
+```
+
+#### Notes
+
+Future releases will attempt to load localization files when they are requested, unless they are already loaded. This will make even easier to switch languages dynamically.
