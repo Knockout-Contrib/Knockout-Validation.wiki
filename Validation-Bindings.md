@@ -1,6 +1,6 @@
 Knockout Validation comes with several built-in bindings!
 
-###ValidationMessage###
+###validationMessage###
 If you want to customize the display of your objects validation message, use the `validationMessage` binding:
 
 ```html
@@ -9,7 +9,7 @@ If you want to customize the display of your objects validation message, use the
    <p data-bind="validationMessage: someValue"></p>
 </div>
 ```
-###ValidationOptions###
+###validationOptions###
 For large form areas, use the `validationOptions` binding to specify [validation options](Configuration).
 This will cascade your options through the children of the container to which you apply to binding.
 
@@ -27,7 +27,7 @@ Use this for:
 </div>
 ```
 
-###ValidationElement###
+###validationElement###
 This sets the message as title attribute (tooltip) of the bound element. If the decorateInputElement option is true, it also toggles the CSS class 'validationElement' on the bound element. A different class can be configured using the errorElementClass option. The binding below applies the message as title to an input element. 
 This is useful for use cases where you want to set the errorElementClass to a parent element, for example when you want to use the bootstrap validation classes.
 
