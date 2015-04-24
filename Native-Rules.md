@@ -1,46 +1,46 @@
-**Required**:
+**required**:
 
 ```javascript
 var myObj = ko.observable().extend({ required: true });
 var myObj = ko.observable().extend({ required: { onlyIf: function() { return true; } } });
 var myObj = ko.observable().extend({ required: { params: true, message: 'This field is required.' } });
 ```
-**Min**:
+**min**:
 
 ```javascript
 var myObj = ko.observable().extend({ min: 2 });
 ```
-**Max**:
+**max**:
 
 ```javascript
 var myObj = ko.observable().extend({ max: 99 });
 ```
-**MinLength**:
+**minLength**:
 
 ```javascript
 var myObj = ko.observable().extend({ minLength: 3 });
 ```
-**MaxLength**:
+**maxLength**:
 
 ```javascript
 var myObj = ko.observable().extend({ maxLength: 12 });
 ```
-**Pattern**:
+**pattern**:
 
 ```javascript
 var myObj = ko.observable().extend({ pattern: '^[a-z0-9].$' });
 ```
-**Step**: Works really well with `min` and `max`
+**step**: Works really well with `min` and `max`
 
 ```javascript
 var myObj = ko.observable().extend({ step: 3 });
 ```
-**Email**:
+**email**:
 
 ```javascript
 var myObj = ko.observable().extend({ email: true });
 ```
-**Equal**:
+**equal**:
 
 ```javascript
 var otherObj = ko.observable();
@@ -48,7 +48,7 @@ var myObj = ko.observable().extend({ equal: otherObj });
 //or
 var myObj = ko.observable().extend({ equal: 2 }); // in case you just want it to equal something
 ```
-**Not Equal**:
+**notEqual**:
 
 ```javascript
 var otherObj = ko.observable();
@@ -56,22 +56,22 @@ var myObj = ko.observable().extend({ notEqual: otherObj });
 //or
 var myObj = ko.observable().extend({ notEqual: 2 }); // in case you just want it to NOT equal something else
 ```
-**Date**:
+**date**:
 
 ```javascript
 var myObj = ko.observable().extend({ date: true });
 ```
-**DateISO**:
+**dateISO**:
 
 ```javascript
 var myObj = ko.observable().extend({ dateISO: true });
 ```
-**Number**:
+**number**:
 
 ```javascript
 var myObj = ko.observable().extend({ number: true });
 ```
-**Digit**:
+**digit**:
 
 ```javascript
 var myObj = ko.observable().extend({ digit: true });
