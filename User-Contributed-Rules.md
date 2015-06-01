@@ -422,6 +422,53 @@ ko.validation.rules['arrayItemsPropertyValueUnique'] = {
 };
 ```
 
+
+####unique constraint (combination of multiple fields)####
+```javascript
+// works like the SQL unique constraint - only 1 combination of fields is allowed
+// similar to customvalidator above, but takes an array of multiple arguments if required
+// rather than being limited to a single property.
+// it is strongly recommended you change the error message from default is using more than 1 
+// property, as only the first property name will be displayed using the default message.
+// 
+// Note uses Array.isArray - recomend polyfill at https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray
+//
+// usage: self.datagridItems.extend({
+//            uniqueConstraint:
+//                {
+//                    params: ["ItemName", "ItemSubcategoryDescription"],
+//                    message: "2 or more rows have the same value for both 'Item' and 'Type'"
+//                }
+//        });
+//
+ko.validation.rules['uniqueConstraint'] = {
+	validator: function (arr, itemPropertyNames) {
+		if (!Array.isArray(arr)) {
+			throw new TypeError("[uniqueConstraint] must extend an observableArray");
+		}
+		if (!Array.isArray(itemPropertyNames)) {
+			itemPropertyNames = [itemPropertyNames];
+		}
+		var vals = [], v, stringJoinHash = '`\r', i = 0,
+			mapToValues = function (pName) {
+				return ko.unwrap(arr[i][pName]);
+			};
+
+		for (; i < arr.length; i++) {
+			v = ko.utils.arrayMap(itemPropertyNames, mapToValues).join(stringJoinHash);
+			if (ko.utils.arrayIndexOf(vals, v) != -1) {
+				return false;
+			} else {
+				vals.push(v);
+			}
+		}
+
+		return true;
+	},
+	message: "2 or more '{0}' items do not have a unique value."
+};
+```
+
 ####Multiple email addresses separated by a semicolon####
 ```javascript
 ko.validation.rules['multiemail'] = {
