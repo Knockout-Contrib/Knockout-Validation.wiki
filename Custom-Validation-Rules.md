@@ -15,8 +15,9 @@ ko.validation.registerExtenders();
 var myCustomObj = ko.observable().extend({ mustEqual: 5 });
 ```
 All Validation Messages can be formatted to use the passed in `params` to produce a custom message. 
-`message: 'The field must equal {0}'` will be formatted with the `5` during actual validation so the user sees:
-`'The field must equal 5'`
+`message: 'The field must equal {0}'` will be formatted with the `5` during actual validation so the user sees: `'The field must equal 5'`.
+
+You don't have to explicitly call `registerExtenders()` unless you initialize Validation with `registerExtenders` option set to `false`.
 
 ####'Anonymous' or Single-Use Custom Rules
 Anonymous rules are validation rules that are usually specific to only one object and might be determined on the fly.
