@@ -26,6 +26,21 @@ Use this for:
     <label>Age: <input data-bind='value: age' required/></label>
 </div>
 ```
+A good example for `validationOptions` is when you want to process error messages for a checkbox/radio button differently from the rest of the form. Say, you don't want them inserted between the input element and its label:
+```html
+<!-- regular situation -->
+<label for="e">Your E-mail</label>
+<input id="e" type="text" data-bind="value: email" />
+<!-- default error message will be inserted here-->
+
+<!-- turn off auto insert messages for the checkbox below only -->
+<label data-bind="validationOptions: {insertMessages: false}">
+  <input type="checkbox" data-bind="checked: wantsSpam" />
+  I want spam
+</label>
+<span class="validationMessage" data-bind="validationMessage: wantsSpam"></span>
+```
+
 
 ###validationElement###
 This sets the message as title attribute (tooltip) of the bound element. If the decorateInputElement option is true, it also toggles the CSS class 'validationElement' on the bound element. A different class can be configured using the errorElementClass option. The binding below applies the message as title to an input element. 
