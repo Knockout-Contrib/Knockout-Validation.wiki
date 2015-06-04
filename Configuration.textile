@@ -15,7 +15,7 @@ Knockout Validation has several configuration options to help tailor it to your 
 • @deep@ indicates whether to walk the ViewModel (or object) recursively, or only walk first-level properties.<br/><br/>
 • @observable@ indicates whether the returned errors object is a @ko.computed@ or a simple function. <br/><br/>
 • @live@ indicates whether changes to observableArrays inside the model should cause the validator to re-run. |
-| registerExtenders | true | Register custom validation rules defined via ko.validation.rules |
+| registerExtenders | true | Register custom validation rules defined via @ko.validation.rules@ |
 
 
 If you would like to change the default configurations, you have a couple options for how to do that:
