@@ -27,7 +27,9 @@ ko.validation.rules['remoteUserNameValidationRule'] = {
             var defaults = {
                 url: '/my/rest/validation/uri',
                 type: 'POST',
-                success: callback
+                success: function(data) {
+                  callback(/* true or false depending on what you get back in data */);
+                }
             };
 
             var options = $.extend( defaults, parms );
