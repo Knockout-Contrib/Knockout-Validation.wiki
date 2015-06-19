@@ -21,7 +21,7 @@ ko.validation.rules['exampleAsync'] = {
 ####Thus, here would be your classic __jQuery AJAX__ validation rule:####
 
 ```javascript
-ko.validation.rules['remote'] = {
+ko.validation.rules['remoteUserNameValidationRule'] = {
         async: true,
         validator: function ( val, parms, callback ) { 
             var defaults = {
