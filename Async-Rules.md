@@ -38,9 +38,11 @@ ko.validation.rules['remoteUserNameValidationRule'] = {
     };
 ```
 
-After creation of the validation rule(s) you need to register them.
+After creation of the validation rule(s) you need to register them:
 
+```
 ko.validation.registerExtenders();
+```
 
 ####Lastly, what do I do while validation is happening async?####
 
