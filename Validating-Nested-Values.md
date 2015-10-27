@@ -47,3 +47,5 @@ IndexViewModel = function () {
     });
 };
 ```
+
+ A complete example can be found [here](http://jsfiddle.net/3txv0p60/12/).
