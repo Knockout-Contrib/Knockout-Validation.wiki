@@ -40,6 +40,12 @@ var myObj = ko.observable().extend({ step: 3 });
 ```javascript
 var myObj = ko.observable().extend({ email: true });
 ```
+
+**phoneUS**:
+
+```javascript
+var myObj = ko.observable().extend({ phoneUS: true });
+```
 **equal**:
 
 ```javascript
