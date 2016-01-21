@@ -1,7 +1,7 @@
 Inside your ko.validation.rules[] extender you can use external library to do actual validation. Here is how you can integrate jQuery Inputmask [source at Github](https://github.com/RobinHerbots/jquery.inputmask). Reason is, this library can offer some advanced features, like validating a phone with [auto-selection of] multiple masks. Can dynamically show the country your phone is from. 
 Additionally, a country flag could be shown, with a bit of tweaking.
 
-Note: it's just an example, may be inefficient, just shows some opportunities. See [full example at Jsfiddle](https://jsfiddle.net/ichepurnoy/5zy10bsL/18/)
+Note: it's just an example, may be inefficient, just shows some opportunities. See [full example at Jsfiddle](https://jsfiddle.net/ichepurnoy/5zy10bsL/18/), and its comments.
 
 basic steps are as follows: 
 *  we include libraries, tested  on:
