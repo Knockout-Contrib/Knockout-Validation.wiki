@@ -14,7 +14,7 @@
 * [Validating Only Specific Observables] (https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Validating-Only-Specific-Observables)
 * [Conditional Validation -- Only Validate an Observable When Specific Criteria Met] (https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Conditional-Validation-with-onlyIf-parameter)
 * [Localization](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Localization)
+* [Integrate jQuery Inputmask rules into Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/phone-validation-with-multiple-masks-via-jQuery-Inputmask-wrapped-in-ko.validation-extender)
 
 ####When you're done with that, help us out!####
 * [Contribute to our Custom Rule Library](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/User-Contributed-Rules)
-* [Integrate jQuery Inputmask rules into Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/phone-validation-with-multiple-masks-via-jQuery-Inputmask-wrapped-in-ko.validation-extender)
