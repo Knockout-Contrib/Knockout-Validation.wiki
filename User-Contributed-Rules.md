@@ -670,7 +670,7 @@ Save(cmplx);
 
 ####Min Age####
 
-Note: This is for use with the standard html datepicker due to date format restrictions.
+Note: This is for use with the standard html datepicker due to date format restrictions where val is a date in the format 'yyyy-MM-DD'
 
 ```javascript
     ko.validation.rules['minAge'] = {
