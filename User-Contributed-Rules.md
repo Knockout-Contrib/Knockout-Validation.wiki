@@ -668,3 +668,40 @@ var cmplx = new ComplexObject();
 Save(cmplx);
 ```
 
+####Min Age####
+
+Note: This is for use with the standard html datepicker due to date format restrictions.
+
+```javascript
+    ko.validation.rules['minAge'] = {
+        validator: function (val, otherVal) {
+            var yyyyMMDD = val.split('-');
+
+            var today = new Date();
+            var then = new Date(yyyyMMDD[0], yyyyMMDD[1] - 1, yyyyMMDD[2]);
+
+            var yearDiff = today.getYear() - then.getYear();
+            var monthDiff = today.getMonth() - then.getMonth();
+            var dayDiff = today.getDate() - then.getDate();
+
+            if (yearDiff < otherVal)
+                return false;
+
+            if (yearDiff > otherVal)
+                return true;
+
+            if (monthDiff < 0)
+                return false;
+
+            if (monthDiff > 0)
+                return true;
+
+            if (dayDiff < 0)
+                return false;
+
+            return true;
+        },
+        message: 'You must be at least {0} years of age.'
+    };
+
+```
