@@ -566,7 +566,7 @@ ko.validation.rules['json'] = {
         // http://stackoverflow.com/a/20392392
         if (!validate) { return true; }
         try {
-            var o = JSON.parse(val);
+            var o = JSON.parse(value);
             return (o && typeof o === "object" && o !== null);
         }
         catch (e) { }
