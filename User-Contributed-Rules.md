@@ -710,12 +710,13 @@ Note: This is for use with the standard html datepicker due to date format restr
 
 ```javascript
 /*
- * This rules checks in the given value is a valid NPI (National Provider Identifier) number.
+ * This rule checks in the given value is a valid NPI (National Provider Identifier) number.
  * Validation taken from http://jsfiddle.net/alexdresko/cLNB6/
  *
  * Example:
  *
  * <input type="text" data-bind="value: myNpiObservable.extend({ isNpiValid: true })" />
+ * Live Example: https://jsfiddle.net/ckkbs9wg/
  *
 */
 ko.validation.rules['isNpiValid'] = {
