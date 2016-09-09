@@ -705,3 +705,53 @@ Note: This is for use with the standard html datepicker due to date format restr
     };
 
 ```
+
+####NPI (National Provider Identifier) Number Validation####
+
+```javascript
+/*
+ * This rules checks in the given value is a valid NPI (National Provider Identifier) number.
+ * Validation taken from http://jsfiddle.net/alexdresko/cLNB6/
+ *
+ * Example:
+ *
+ * <input type="text" data-bind="value: myNpiObservable.extend({ isNpiValid: true })" />
+ *
+*/
+ko.validation.rules['isNpiValid'] = {
+  validator: function(npi, bool) {
+    var length, counter, tmp, sum;
+
+    if (!npi)
+      return false;
+
+    length = npi.length;
+    counter = 0;
+
+    if ((length === 15) && (npi.indexOf("80840", 0, 5) === 0))
+      sum = 0;
+    else if (length === 10)
+      sum = 24;
+    else
+      return false;
+
+    while (length !== 0) {
+      tmp = npi.charCodeAt(length - 1) - '0'.charCodeAt(0);
+
+      if ((counter++ % 2) !== 0) {
+        if ((tmp <<= 1) > 9) {
+          tmp -= 10;
+          tmp++;
+        }
+      }
+
+      sum += tmp;
+      length--;
+    }
+
+    return ((sum % 10) === 0);
+
+  },
+  message: 'Invalid NPI Number'
+};
+```
