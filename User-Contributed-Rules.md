@@ -504,9 +504,11 @@ model.thisProp.extend({ isUnique: model.thoseProps });
 
 COMPLEX EXAMPLE::
 model.selectedOption.extend({ isUnique: {
-    array: model.options,
-    predicate: function (opt, selectedVal) {
-        return ko.utils.unwrapObservable(opt.id) === selectedVal;
+    params: {
+      array: model.options,
+      predicate: function (opt, selectedVal) {
+          return ko.utils.unwrapObservable(opt.id) === selectedVal;
+      }
     }
 }});
 */
