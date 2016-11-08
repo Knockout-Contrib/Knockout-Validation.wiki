@@ -758,3 +758,20 @@ ko.validation.rules['isNpiValid'] = {
   message: 'Invalid NPI Number'
 };
 ```
+
+
+####IP Address Validation####
+
+```javascript
+/*
+ * This rule check if the given value is a valid IP Address
+ * Example:
+ * <input type="text" data-bind="value: myIpObservable.extend({ ipAddress: true })" />
+*/
+ko.validation.rules['ipAddress'] = {
+    validator: function (val) {
+        return /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test('' + val + '');
+    },
+    message: 'Please insert a valid ip address'
+};
+```
