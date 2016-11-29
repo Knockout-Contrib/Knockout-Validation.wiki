@@ -82,3 +82,18 @@ var myObj = ko.observable().extend({ number: true });
 ```javascript
 var myObj = ko.observable().extend({ digit: true });
 ```
+
+**unique**:
+```javascript
+var myObj = ko.observable().extend({
+    unique: {
+        collection: myArray,
+        externalValue: false,
+        valueAccessor: function(item) { return item.property; }
+    }
+});
+```
+Options are:
+* collection: array or function returning (observable) array in which the value has to be unique
+* valueAccessor: function that returns value from an object stored in collection. If it is null the value is compared directly
+* external: set to true when object you are validating is automatically updating collection
