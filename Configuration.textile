@@ -3,7 +3,7 @@ Knockout Validation has several configuration options to help tailor it to your 
 | Option | Default | Description |
 | insertMessages | true | If true validation will insert either a @<span>@ element or the template specified by messageTemplate after any element (e.g. @<input>@) that uses a KO value binding with a validated field. |
 | decorateInputElement | false | Indicates whether to assign an error class to the @<input>@ tag when your property is invalid. Note that this was previously called decorateElement, and this config option was "renamed 2013-11-21":https://github.com/Knockout-Contrib/Knockout-Validation/commit/5fe4a5aa1aa86878fe46bef25ef2e0a37d449d44. |
-| errorMessageClass | 'validationMessage' | The CSS class assigned to validation error messages |
+| errorMessageClass | 'validationMessage' | The CSS class assigned to validation error messages inserted when @insertMessages@ is true |
 | errorElementClass | 'validationElement' | The CSS class assigned to validation error @<input>@ elements, must have decorateInputElement set to true |
 | errorsAsTitle| true | Shows tooltips using input 'title' attribute. False hides them  |
 | errorClass | null | If defined, the CSS class assigned to both @<input>@ and validation message elements |
