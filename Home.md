@@ -1,8 +1,8 @@
-###Thanks for using Knockout Validation!###
+### Thanks for using Knockout Validation! ###
 
 * First try the [Getting Started](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Getting-Started)
 
-####Ready for some more? __Checkout__:####
+#### Ready for some more? __Checkout__: ####
  
 * [Configuration Options](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Configuration)
 * [Native Rules](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Native-Rules)
@@ -16,5 +16,5 @@
 * [Localization](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/Localization)
 * [Integrate jQuery Inputmask rules into Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/phone-validation-with-multiple-masks-via-jQuery-Inputmask-wrapped-in-ko.validation-extender)
 
-####When you're done with that, help us out!####
+#### When you're done with that, help us out! ####
 * [Contribute to our Custom Rule Library](https://github.com/Knockout-Contrib/Knockout-Validation/wiki/User-Contributed-Rules)
