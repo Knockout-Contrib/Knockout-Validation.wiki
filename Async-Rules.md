@@ -1,4 +1,4 @@
-####Async Rules are pretty handy for dealing with AJAX and other asynchronous validation operations####
+#### Async Rules are pretty handy for dealing with AJAX and other asynchronous validation operations####
 
 Any `validator` in a validation `rule` can be async by setting the async flag on the rule:
 
@@ -18,7 +18,7 @@ ko.validation.rules['exampleAsync'] = {
     };
 ```
 
-####Thus, here would be your classic __jQuery AJAX__ validation rule:####
+#### Thus, here would be your classic __jQuery AJAX__ validation rule:####
 
 ```javascript
 ko.validation.rules['remoteUserNameValidationRule'] = {
@@ -46,7 +46,7 @@ After creation of the validation rule(s) you need to register them:
 ko.validation.registerExtenders();
 ```
 
-####Lastly, what do I do while validation is happening async?####
+#### Lastly, what do I do while validation is happening async?####
 
 All validated observable objects now have an `isValidating` property that is observable (so you can subscribe to it)
 
@@ -61,7 +61,7 @@ username.isValidating.subscribe(function(isValidating){
 });
 ```
 
-####Anonymous async rules####
+#### Anonymous async rules####
 
 Async validation rules can also be created anonymously. Here's an example of an anonymous async rule using ___jQuery AJAX___:
 
