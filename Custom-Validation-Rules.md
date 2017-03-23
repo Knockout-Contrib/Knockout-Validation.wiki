@@ -1,4 +1,4 @@
-####Custom Rules
+#### Custom Rules
 Custom Rules can be created using the simple example below. All you need is to define a validator function and a default message. 
 The validator function takes in the observable's value, and the `params` that you pass in with the `extend` method.
 
@@ -19,7 +19,7 @@ All Validation Messages can be formatted to use the passed in `params` to produc
 
 You don't have to explicitly call `registerExtenders()` unless you initialize Validation with `registerExtenders` option set to `false`.
 
-####'Anonymous' or Single-Use Custom Rules
+#### 'Anonymous' or Single-Use Custom Rules
 Anonymous rules are validation rules that are usually specific to only one object and might be determined on the fly.
 
 ```javascript
