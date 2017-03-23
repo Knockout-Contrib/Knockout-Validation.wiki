@@ -1,6 +1,6 @@
-###Please feel free to contribute your own Custom Rules!###
+### Please feel free to contribute your own Custom Rules! ###
 
-####Example Rule####
+#### Example Rule ####
 
 ```javascript
 ko.validation.rules['exampleRule'] = {
@@ -27,7 +27,7 @@ ko.observable(15).extend({
 })
 ```
 
-####Requires one of more (in array)####
+#### Requires one of more (in array) ####
 
 ```javascript
 /*
@@ -78,7 +78,7 @@ ko.validation.rules['requiresOneOf'] = {
 
 
 
-####Change Limit Rule####
+#### Change Limit Rule ####
 ```javascript
 /**
  * Limits the maximum amount a numeric value can be changed.
@@ -105,7 +105,7 @@ ko.validation.rules['changeLimit'] = {
 };
 ```
 
-####Valid Object####
+#### Valid Object ####
 
 ```javascript
 /*
@@ -131,7 +131,7 @@ ko.validation.rules["validObject"] = {
 };
 ```
 
-####Valid Array####
+#### Valid Array ####
 
 ```javascript
 /*
@@ -162,7 +162,7 @@ ko.validation.rules["validArray"] = {
 };
 ```
 
-####htmlNotEmpty####
+#### htmlNotEmpty ####
 
 ```javascript
 ko.validation.rules['htmlNotEmpty'] = {
@@ -193,7 +193,7 @@ ko.validation.rules['htmlNotEmpty'] = {
 ```
 
 
-####Nullable Integer####
+#### Nullable Integer ####
 
 ```javascript
 ko.validation.rules['nullableInt'] = {
@@ -215,7 +215,7 @@ ko.validation.rules['nullableDecimal'] = {
 };
 ```
 
-####Conditional Required####
+#### Conditional Required ####
 
 ```javascript
 /*
@@ -250,7 +250,7 @@ ko.validation.rules['conditional_required'] = {
 }
 ```
 
-####Credit Card####
+#### Credit Card ####
 
 ```javascript
 //This rules checks the credit card details 
@@ -352,7 +352,7 @@ ko.validation.rules['creditCard'] = {
 ```
 
 
-####Are Same####
+#### Are Same ####
 
 ```javascript
 /*
@@ -378,7 +378,7 @@ ko.validation.rules['areSame'] = {
 };
 ```
 
-####Password Complexity####
+#### Password Complexity ####
 ```javascript
 /*
  * Ensures a field matches a regex rule - in this case a password field has some complexity
@@ -391,7 +391,7 @@ ko.validation.rules['passwordComplexity'] = {
 };
 ```
 
-####ensure a property of all items is unique####
+#### ensure a property of all items is unique ####
 ```javascript
 // ensure a property of all items is unique
 ko.validation.rules['arrayItemsPropertyValueUnique'] = {
@@ -423,7 +423,7 @@ ko.validation.rules['arrayItemsPropertyValueUnique'] = {
 ```
 
 
-####unique constraint (combination of multiple fields)####
+#### unique constraint (combination of multiple fields) ####
 ```javascript
 // works like the SQL unique constraint - only 1 combination of fields is allowed
 // similar to customvalidator above, but takes an array of multiple arguments if required
@@ -469,7 +469,7 @@ ko.validation.rules['uniqueConstraint'] = {
 };
 ```
 
-####Multiple email addresses separated by a semicolon####
+#### Multiple email addresses separated by a semicolon ####
 ```javascript
 ko.validation.rules['multiemail'] = {
     validator: function (val, validate) {
@@ -490,7 +490,7 @@ ko.validation.rules['multiemail'] = {
 };
 ```
 
-####isUnique####
+#### isUnique ####
 ```javascript
 /* Validates that all values in an array are unique. 
 To initialize the simple validator provide an array to compare against. 
@@ -533,7 +533,7 @@ ko.validation.rules['isUnique'] = {
 };
 ```
 
-####localizedDate####
+#### localizedDate ####
 ```javascript
 /* Validates a date for a given culture, using jQuery UI Datepicker utility functions.
 Of course, the jQuery UI Datepicker widget must be loaded, along with the globalization settings
@@ -560,7 +560,7 @@ ko.validation.rules['localizedDate'] = {
 ```
 
 
-####Valid JSON####
+#### Valid JSON ####
 
 ```javascript
 ko.validation.rules['json'] = {
@@ -578,7 +578,7 @@ ko.validation.rules['json'] = {
 };
 ```
 
-####Exists in####
+#### Exists in ####
 
 ```javascript
  /*
@@ -616,7 +616,7 @@ ko.validation.rules['json'] = {
  };
 ```
 
-####Propagate forced validation and reset####
+#### Propagate forced validation and reset ####
 
 If having a complex data structure, the use of ko.validation.group with the deep:true can often be a major pain.
 On the other hand, the complex data structure probably also includes arrays and objects that needs to be validated.
@@ -670,7 +670,7 @@ var cmplx = new ComplexObject();
 Save(cmplx);
 ```
 
-####Min Age####
+#### Min Age ####
 
 Note: This is for use with the standard html datepicker due to date format restrictions where val is a date in the format 'yyyy-MM-DD'
 
@@ -708,7 +708,7 @@ Note: This is for use with the standard html datepicker due to date format restr
 
 ```
 
-####NPI (National Provider Identifier) Number Validation####
+#### NPI (National Provider Identifier) Number Validation ####
 
 ```javascript
 /*
@@ -760,7 +760,7 @@ ko.validation.rules['isNpiValid'] = {
 ```
 
 
-####IP Address Validation####
+#### IP Address Validation ####
 
 ```javascript
 /*
