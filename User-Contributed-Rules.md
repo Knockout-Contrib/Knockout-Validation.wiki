@@ -204,7 +204,7 @@ ko.validation.rules['nullableInt'] = {
 };
 ```
 
-####Nullable Decimal####
+#### Nullable Decimal ####
 
 ```javascript
 ko.validation.rules['nullableDecimal'] = {
