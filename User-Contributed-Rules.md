@@ -31,16 +31,14 @@ ko.observable(15).extend({
 
 ```javascript
 ko.validation.rules["validateDate"] = {
-            validator: function (val, validate) {
-                // Because dates are stupid
-                // mindate is actually a valid date.  Yes, we support the first year AD. Sigh.
-                var mindate = moment.utc(new Date("0001-01-01"));
+  validator: function (val, validate) {
+    var mindate = moment.utc(new Date("0001-01-01"));
 
-                // Ensure the date is not mindate
-                return moment.utc(val).isAfter(mindate);
-            },
-            message: "Please enter a valid date"
-        };
+    // Ensure the date is not mindate
+    return moment.utc(val).isAfter(mindate);
+  },
+  message: "Please enter a valid date"
+};
 
 ```
 
