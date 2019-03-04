@@ -790,3 +790,19 @@ ko.validation.rules['ipAddress'] = {
     message: 'Please insert a valid ip address'
 };
 ```
+
+#### URL Validation ####
+
+```javascript
+/*
+* This rule check if the given value is a valid URL
+* Example:
+* <input type="text" data-bind="value: myUrlObservable.extend({ url: true })" />
+*/
+ko.validation.rules['url'] = {
+    validator: function (val) {
+        return /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/.test('' + val + '');
+    },
+    message: 'Please use a valid URL starting with http:// or https://'
+};
+```
